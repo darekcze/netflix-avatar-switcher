@@ -77,3 +77,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
 ## License
 
 [MIT](LICENSE)
+
+## Author
+
+Created and maintained by [Dariusz Czechowicz](https://darc.dev) — independent AI systems, ITAM, security-data, and database-platform practice.
