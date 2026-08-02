@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Netflix Avatar Switcher",
+  "version": "0.2.0",
+  "description": "Find and switch Netflix profile avatars from a full searchable catalog — directly on the profile-edit page.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.netflix.com/*",
+    "https://greasyfork.org/*",
+    "https://update.greasyfork.org/*",
+    "https://gist.githubusercontent.com/*",
+    "https://api.tvmaze.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
