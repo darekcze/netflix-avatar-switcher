@@ -36,6 +36,8 @@ The extension requests only `storage` plus access to Netflix and the public cata
 
 Review `manifest.json` before installing any unpacked extension.
 
+The full policy is in [PRIVACY.md](PRIVACY.md). Before Chrome Web Store submission, this same policy must be published at the public darc.dev URL stated in [STORE-LISTING.md](STORE-LISTING.md).
+
 ## Data sources
 
 The catalog combines public, community-maintained data. Netflix does not offer a stable, complete, official export of all avatar IDs.
@@ -58,6 +60,16 @@ This is a Manifest V3 extension with no build step.
 | `page-hook.js` | Runs in Netflix’s page context and performs the profile update |
 
 After changing code, use the reload button on `chrome://extensions`, then reload the open Netflix profile-edit page.
+
+## Release package
+
+The repository contains the Chrome Web Store-ready metadata, icons, policy, and listing draft. Create the upload package from the repository root:
+
+```powershell
+Compress-Archive -Path manifest.json,content.js,page-hook.js,assets -DestinationPath netflix-avatar-switcher-0.3.0.zip -Force
+```
+
+Do not include `.git`, local test data, or credentials in the upload package.
 
 ## Safety and limitations
 

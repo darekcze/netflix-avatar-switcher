@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse the public Netflix Avatar Switcher catalog by character and show.">
+  <title>Netflix Avatar Switcher | darc.dev</title>
+  <link rel="icon" href="../assets/icon-128.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><a class="brand" href="https://darc.dev"><img src="../assets/icon-48.png" alt=""> <span>Netflix Avatar Switcher</span></a><a class="github" href="https://github.com/darekcze/netflix-avatar-switcher">View on GitHub</a></header>
+  <main>
+    <section class="hero"><p class="eyebrow">DARIUSZ CZECHOWICZ · DARC.DEV</p><h1>Find the avatar.<br><em>Switch it on Netflix.</em></h1><p class="lede">Browse a public catalog by character or show. The Chrome extension applies your selected avatar while you edit your own Netflix profile.</p><div class="actions"><a class="primary" href="#catalog">Browse catalog</a><a class="secondary" href="https://github.com/darekcze/netflix-avatar-switcher#install-locally">Install extension</a></div></section>
+    <section class="metrics"><div><strong id="total">—</strong><span>public avatars</span></div><div><strong id="groups">—</strong><span>show groups</span></div><div><strong>24 h</strong><span>catalog cache</span></div></section>
+    <section id="catalog" class="catalog"><div class="catalog-head"><div><p class="eyebrow">PUBLIC CATALOG</p><h2>Browse by show or character</h2></div><input id="search" type="search" placeholder="Search a character or show" aria-label="Search catalog"></div><p id="status">Loading public catalog…</p><div id="group-list" class="groups"></div><div id="results" class="results"></div></section>
+    <section class="how"><p class="eyebrow">HOW IT WORKS</p><h2>Browsing is public. Applying is your choice.</h2><ol><li><b>Explore</b><span>Find a character or open a title group.</span></li><li><b>Install</b><span>Load the Chrome extension from the open-source repository.</span></li><li><b>Apply</b><span>Choose an avatar while editing a profile you are authorized to manage.</span></li></ol></section>
+  </main>
+  <footer><span>Created by <a href="https://darc.dev">Dariusz Czechowicz</a></span><span><a href="privacy.html">Privacy</a> · <a href="https://github.com/darekcze/netflix-avatar-switcher">Source</a></span></footer>
+  <script src="app.js"></script>
+</body></html>
