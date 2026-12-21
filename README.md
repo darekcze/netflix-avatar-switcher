@@ -76,6 +76,8 @@ In Windows Git Bash, use `.venv-ci/Scripts/python.exe` for the Python commands. 
 
 The hook tests the staged public website. GitHub Actions tests the pushed catalog snapshot in Chromium with synthetic catalog data and loopback-only networking. The check covers searches, groups, the display limit, the privacy page, and the unavailable catalog state.
 
+The required check on `main` is `catalog-smoke`. Open that check from a pull request to see the tested commit and the Chromium result.
+
 ## Release package
 
 The repository contains the Chrome Web Store-ready metadata, icons, policy, and listing draft. Create the upload package from the repository root:
