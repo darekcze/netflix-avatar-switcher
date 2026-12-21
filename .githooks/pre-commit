@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+if git -C "$root" diff --cached --quiet -- website/ assets/ scripts/ci/ .githooks/pre-commit; then
+    exit 0
+fi
+
+python="$root/.venv-ci/bin/python"
+if [[ ! -x "$python" ]]; then
+    python="$root/.venv-ci/Scripts/python.exe"
+fi
+if [[ ! -x "$python" ]]; then
+    printf 'Set up the public catalog browser check as described in README.md.\n' >&2
+    exit 2
+fi
+
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+git -C "$root" checkout-index --all --prefix="$stage/"
+if [[ -n ${CATALOG_CHROMIUM:-} ]]; then
+    "$python" -I -B "$stage/scripts/ci/catalog-smoke.py" --chromium "$CATALOG_CHROMIUM"
+else
+    "$python" -I -B "$stage/scripts/ci/catalog-smoke.py"
+fi

@@ -61,6 +61,21 @@ This is a Manifest V3 extension with no build step.
 
 After changing code, use the reload button on `chrome://extensions`, then reload the open Netflix profile-edit page.
 
+### Test the public catalog before committing
+
+From the clone root, install the browser test dependencies and enable the tracked hook.
+
+```sh
+python3 -m venv .venv-ci
+.venv-ci/bin/python -m pip install --only-binary=:all: --require-hashes -r scripts/ci/requirements.lock
+.venv-ci/bin/python -m playwright install chromium
+git config --local core.hooksPath .githooks
+```
+
+In Windows Git Bash, use `.venv-ci/Scripts/python.exe` for the Python commands. If the clone already uses a hook manager, call `.githooks/pre-commit` from it. Set `CATALOG_CHROMIUM` to the absolute path of an existing Chromium installation if needed.
+
+The hook tests the staged public website. GitHub Actions tests the pushed catalog snapshot in Chromium with synthetic catalog data and loopback-only networking. The check covers searches, groups, the display limit, the privacy page, and the unavailable catalog state.
+
 ## Release package
 
 The repository contains the Chrome Web Store-ready metadata, icons, policy, and listing draft. Create the upload package from the repository root:
