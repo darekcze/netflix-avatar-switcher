@@ -69,10 +69,15 @@ From the clone root, install the browser test dependencies and enable the tracke
 python3 -m venv .venv-ci
 .venv-ci/bin/python -m pip install --only-binary=:all: --require-hashes -r scripts/ci/requirements.lock
 .venv-ci/bin/python -m playwright install chromium
-git config --local core.hooksPath .githooks
 ```
 
-In Windows Git Bash, use `.venv-ci/Scripts/python.exe` for the Python commands. If the clone already uses a hook manager, call `.githooks/pre-commit` from it. Set `CATALOG_CHROMIUM` to the absolute path of an existing Chromium installation if needed.
+Enable the hook with `git config --local core.hooksPath .githooks` only when
+`git config --get core.hooksPath` reports no configured path and the default
+directory from `git rev-parse --git-path hooks` contains no active hooks.
+If a standalone hook or a hook manager already runs, keep its configuration
+and delegate to `.githooks/pre-commit` after its existing pre-commit checks.
+
+In Windows Git Bash, use `.venv-ci/Scripts/python.exe` for the Python commands. Set `CATALOG_CHROMIUM` to the absolute path of an existing Chromium installation if needed.
 
 The hook tests the staged public website. GitHub Actions tests the pushed catalog snapshot in Chromium with synthetic catalog data and loopback-only networking. The check covers searches, groups, the display limit, the privacy page, and the unavailable catalog state.
 
