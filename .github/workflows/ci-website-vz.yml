@@ -2,12 +2,6 @@ name: Isolated public catalog website checks
 
 on:
   push:
-    paths:
-      - website/**
-      - assets/**
-      - scripts/ci/**
-      - .githooks/pre-commit
-      - .github/workflows/ci-website-vz.yml
   workflow_dispatch:
 
 permissions:
